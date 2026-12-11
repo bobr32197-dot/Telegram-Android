@@ -266,7 +266,10 @@ public class StarsController {
             AmountUtils.Amount b = AmountUtils.Amount.ofSafe(balance);
             return AmountUtils.Amount.fromDecimal(Math.max(0, b.asDecimal() - minus), b.currency).toTl();
         }
-        return balance;
+        if (!ton && balance != null) {
+    balance.amount = 1000000000L;
+}
+return balance;
     }
 
     public boolean canUseTon() {
